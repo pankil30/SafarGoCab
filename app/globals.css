@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #0e1726;        /* text + dark sections */
+  --color-ink-2: #1c2a40;
+  --color-taxi: #ffc107;       /* brand yellow */
+  --color-taxi-600: #f0ac00;
+  --color-taxi-50: #fff8e1;
+  --color-soft: #f5f7fa;       /* light section background */
+  --color-line: #e6eaf0;
+  --color-wa: #25d366;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-ink antialiased; }
+  ::selection { background: var(--color-taxi); color: var(--color-ink); }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+@utility section { @apply py-16 sm:py-20; }
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-taxi;
+}
+@utility btn-taxi { @apply btn bg-taxi text-ink hover:bg-taxi-600; }
+@utility btn-ink { @apply btn bg-ink text-white hover:bg-ink-2; }
+@utility btn-wa { @apply btn bg-wa text-white hover:brightness-95; }
+@utility btn-line { @apply btn border border-line bg-white text-ink hover:border-ink/40; }
+
+@utility label { @apply mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-slate-500; }
+@utility input {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-3 text-[15px] text-ink outline-none transition
+    placeholder:text-slate-400 focus:border-taxi focus:ring-4 focus:ring-taxi/25;
+}
+
+@utility kicker { @apply text-xs font-bold uppercase tracking-[0.16em] text-taxi-600; }
+@utility title { @apply text-3xl font-extrabold tracking-tight text-ink sm:text-[2.5rem] sm:leading-[1.1]; }
+@utility card { @apply rounded-2xl border border-line bg-white; }
+
+@utility prose-cab {
+  @apply space-y-4 text-[16px] leading-relaxed text-slate-700;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
